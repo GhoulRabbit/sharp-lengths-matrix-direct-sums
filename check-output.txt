@@ -1,0 +1,15 @@
+split cases 91 last rank increments [(1, 91)]
+jet cases 140 last rank increments [(1, 140)]
+grid 2 1 lengths for orders 1..4 [1, 3, 5, 7]
+grid 2 2 lengths for orders 1..4 [2, 5, 8, 11]
+grid 2 3 lengths for orders 1..4 [3, 7, 11, 15]
+grid 2 4 lengths for orders 1..4 [4, 9, 14, 19]
+grid 3 2 lengths for orders 1..4 [4, 9, 14, 19]
+grid 5 2 lengths for orders 1..4 [8, 17, 26, 35]
+F2, two 2 by 2 summands, all 65536 ordered pairs, generating by length [(3, 6912), (4, 1728)]
+mixed examples by number of scalar summands [(1, 18), (2, 18), (3, 14), (4, 14)]
+dihedral reflection lengths and commutator ideal ranks 64
+dimension polynomial checks 226920
+block partitions 66272 last comparison checks 575992
+alternating trace checks 2166
+Frobenius coefficient checks 2088

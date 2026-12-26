@@ -1,0 +1,1481 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak{sl}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+
+\newcommand{\KK}{K}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\KKer}{\operatorname{ker}}
+\newcommand{\id}{\operatorname{id}}
+\hypersetup{pdftitle={Sharp lengths of direct sums of matrix algebras and separating invariants},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp lengths of direct sums of matrix algebras\\
+and separating invariants\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove the direct-sum case \(k\ge2\) of Conjecture 3.9 of
+Blagoveshchenskaya and Markova. The length of \(k\) copies of
+\(M_n(F)\) is \((k+1)n-2\) whenever \(|F|\ge k\). For fixed \(n\) and \(q=|F|\le k\) we determine the order of growth
+uniformly in both parameters. It is \((q-1)\log_q k\). We also prove their mixed-size bound whenever
+the total order is at least \(8/7\) times the largest order.
+For the dihedral group of order \(2n\), \(n\ge3\), we prove
+that the group algebra has length \(n\) over every field,
+settling the even case left open by Khrystik.
+The main step is an additive rank estimate for the simple summands
+in a quotient construction of Vorotnikov, Glebskii, Shipova and
+Afanasev. In every characteristic, quiver invariants of degree
+\(3n-2\) or less separate orbit closures in total dimension \(n\).
+For Specht's criterion, words of length at most \(3n-2\)
+suffice for simultaneous unitary similarity of complex matrices.
+
+\section{The length of a direct sum}
+
+For a generating set \(S\) of a finite-dimensional unital \(F\)-algebra
+\(\AAa\), let \(L_j\) be the span of words of length at most \(j\) in
+\(S\), including the unit. Write \(\ell(S)\) for the first \(j\) with
+\(L_j=\AAa\), and \(\ell(\AAa)\) for the maximum of \(\ell(S)\).
+Set \(\ell(0)=0\).
+The problem for
+\[
+             \AAa=\bigoplus_{i=1}^k M_{n_i}(F)
+\]
+is to interpolate matrix values in different summands by the
+\emph{same} linear combination of words. Even two copies of \(M_n\)
+require more than interpolating each one separately.
+
+\begin{theorem}\label{thm:equal}
+If \(k\ge2\) and \(n\ge1\), then over every field
+\[
+                       \ell(M_n(F)^{\oplus k})\le (k+1)n-2 .
+\]
+Equality holds for \(|F|\ge k\), and in this case a pair of generators
+attains it.
+\end{theorem}
+
+Blagoveshchenskaya and Markova proposed equality over \(|F|>k\)
+in \cite[Conjecture 3.9]{BM}. They recorded the cases \(n=1,2\)
+due to Markova and to Khrystik and Markova \cite{KM}, respectively,
+and proved the upper bound for generating sets containing a cyclic
+matrix of order \(kn\) \cite[Theorem 3.7, Lemma 3.8 and Theorem 3.12]{BM}.
+The case \(k=1\) is Paz's conjecture \cite{Paz} and remains outside
+Theorem~\ref{thm:equal}. For \(k>|F|\) the field size matters.
+Remark 3.13 of \cite{BM} asks about the dependence on the size of
+a small field. Section~\ref{sec:finite} gives matching orders for
+all \(2\le q=|F|\le k\) at fixed \(n\). Thus the growth in \(k\) at
+fixed \(q\) is logarithmic, with scale \((q-1)/\log q\).
+
+The mixed problem is \cite[Problem 3.5]{BM}. Put
+\[
+ t=\sum_i n_i,\qquad D=\sum_i n_i^2,\qquad a=\max_i n_i,
+ \qquad T=\max\{t,\sqrt{2D}\}.
+\]
+
+\begin{theorem}\label{thm:main}
+For every field \(F\),
+\[
+                         \ell(\AAa)<T+D/T-1.
+\]
+In particular, if \(t\ge 8a/7\), then \(\ell(\AAa)\le t+a-2\).
+\end{theorem}
+
+The last assertion proves Conjecture 3.22 of \cite{BM} in this range
+without the size restriction on \(F\) or the cyclic generator in
+their Theorem 3.23. In fact the conclusion holds whenever
+\(D\le 2(t+a)^2/9\). To see this, when \(T=t\) use \(D\le at\).
+Otherwise \(T+D/T=3\sqrt{D/2}\). For \(t\ge2a\) the first case
+always applies. For \(t=a+b\) with \(a/7\le b\le a\), use
+\(D\le a^2+b^2\) and
+\[
+                 2(2a+b)^2-9(a^2+b^2)=(a-b)(7b-a)\ge0.
+\]
+Taking all \(n_i=n\) gives the upper bound in
+Theorem~\ref{thm:equal}.
+
+\smallskip
+\noindent\textit{The obstruction to interpolation.}
+Take \(k\) distinct scalars \(\alpha_i\).
+Write \(z=(\alpha_i)_i\) in \(F^k\), so that
+\(1,z,\ldots,z^{k-1}\) are a basis. We vary the coefficient of
+one edge of a cycle, starting from Laffey's example
+\cite[p.~131]{Laffey}. In \(M_n(F^k)\), use
+\[
+ J=\sum_{i=1}^{n-1} E_{i+1,i},\qquad Y=E_{1n},\qquad X=J+zY.
+\]
+Here \(X^n=zI\) and \(X^iYX^j=E_{i+1,n-j}\) for
+\(0\le i,j<n\), proving generation. For \(n\ge2\), compare positions
+\((n-1,1)\) and \((n,2)\). Powers of \(X\) agree there. In a word
+containing \(Y\), each factor \(X\) takes a basis vector one step
+around the cycle, contributing \(z\) on a wrap, and \(Y\) forces a
+wrap with coefficient one. To reach either position with \(z^{k-1}\)
+or a higher power requires at least \(k\) wraps and hence length
+at least \(kn+n-2\). At smaller lengths the difference of the two
+entries has zero \(z^{k-1}\)-coefficient in the given basis.
+The case \(n=1\) follows from the powers of \(z\).
+This proves the lower bound in Theorem~\ref{thm:equal}.
+
+\smallskip
+\noindent\textit{Method.}
+Vorotnikov, Glebskii, Shipova and Afanasev \cite{VGSA} proved
+\(\ell(M_n(F))\le 3n/\sqrt2-2\) for \(n\ge2\). The direct-sum
+inequality \(\ell(B\oplus C)\le\ell(B)+\ell(C)+1\)
+\cite{Markova} then gives a bound of order \(3kn/\sqrt2\).
+It charges each summand separately. We use the minimizing pairs,
+generic block matrices and continuation estimate of \cite{VGSA}
+on the entire algebra at once.
+
+A small increment in \(\dim L_j\) produces a quotient of normalized
+dimension \(h\). The quotient can detect many inequivalent small
+representations through a single family with variable coefficients.
+For example, \(k\) scalar summands already allow length \(k-1\)
+over a large field. We separate only summands of order greater
+than \(h\). Each such summand forces a distinct diagonal block in
+the \emph{same} pencil of linear maps. The resulting ranks add.
+Keeping the last two increments in the dimension estimates then
+gives the strict inequality in Theorem~\ref{thm:main}. In
+Section~\ref{sec:trace} this yields a \(3n-2\) bound for trace tests.
+
+Section~\ref{sec:mixed} treats repeated orders and scalar
+summands. The case of blocks of order two leads to dihedral
+group algebras. In Section~\ref{sec:dih} we bound the cost
+of spanning a principal commutator ideal. This gives the
+exact length in all characteristics, including those in which
+the group algebra has a radical. This argument is independent
+of Sections 2--6.
+
+
+\section{Locating a quotient of small dimension}\label{sec:locate}
+
+Extend scalars to an algebraic closure \(K\). Ranks of lists of
+words are unchanged. Fix a generating set, write \(\ell=\ell(S)\),
+and suppose for a contradiction that
+\begin{equation}\label{eq:counter}
+          \ell+1\ge T+D/T\ge3\sqrt{D/2}.
+\end{equation}
+The second inequality follows by monotonicity for \(T\ge\sqrt{2D}\).
+Choose a functional vanishing on \(L_{\ell-1}\) and nonzero on the
+algebra. Project onto the summands on which the functional is nonzero.
+The length is still \(\ell\), and no one of these summands is
+contained in \(L_{\ell-1}\). From now on \(\AAa,L_j\) refer to this
+projection, \(D_0=\dim\AAa\le D\), and \(a_0,t_0\) are the largest
+order and the sum of the orders retained. We keep \(D,t,T\) from
+the original problem. In particular \(t_0\le t\).
+
+Fix a basis \(A=(A_1,\ldots,A_v)\) of \(V=L_1\) with \(A_1=I\).
+Then \(L_j=V^j\), where products of spaces include taking the linear
+span. Put
+\[
+ M=\ell-1,\qquad X_j=\dim L_j,\qquad w_j=X_j-X_{j-1}\quad(j\ge1).
+\]
+All \(w_j\) through \(\ell\) are positive since equality would give
+stabilization.
+
+\begin{lemma}\label{lem:choice}
+There is an index \(k_0\ge1\) with \(w_{k_0}\le k_0\) and
+\(k_0+w_{k_0}\le M\). Choose such an index minimizing \(u=w_{k_0}\),
+and let \(g\) be the first positive \(j\) with \(w_j\le j\). Then
+\begin{gather}
+ u\le g\le k_0,\qquad
+ w_j\ge\min(u,M+1-j)\quad(u\le j\le M),\label{eq:tail}\\
+ D_0\ge u(M+2-u)+1,\qquad
+ 3u\le M+1,\qquad u<D/T,\qquad \ell-u\ge t,\qquad a_0>u .
+ \label{eq:pars}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Otherwise \(w_j\ge\min(j+1,M+1-j)\) through \(M\).
+Including \(X_0=1\) and \(w_\ell\ge1\) gives
+\(D_0\ge\lfloor(M+2)^2/4\rfloor+1\), contradicting
+\eqref{eq:counter}. Minimality gives \eqref{eq:tail}, since
+\(g<u\) would give an eligible smaller increment and \(2u\le M\).
+Sum \(j+1\) for \(0\le j<u\) and then the lower bounds
+in \eqref{eq:tail}, and include \(w_\ell\). This yields the
+dimension estimate in \eqref{eq:pars}. The function
+\(x(M+2-x)\) increases up to \((M+2)/2\). At \(x=(M+2)/3\)
+and at \(x=D/T\) it is at least \(D\), so \(u\) lies strictly
+below both. Thus \(\ell-u>T-1\ge t-1\), giving the integer bound.
+Finally \(D_0>u(M+2-u)>ut_0\) and \(D_0\le a_0t_0\).
+\end{proof}
+
+\subsection{Minimizing pairs}
+
+We recall the construction of \cite[Section 3]{VGSA} with the
+indices we need. For \(i,s\ge0\) let
+\[
+ \rho(i,s)=\min_{U\subseteq L_s}\{\dim(UV+L_i)-\dim U\}.
+\]
+Equivalently minimize \(\dim Z-\dim U\) subject to
+\(U\subseteq L_s\), \(UV+L_i\subseteq Z\). The least and the
+greatest minimizing pairs exist, since intersections and sums
+of minimizers are minimizers. Both choices are nested when both
+indices increase. Indeed the intersection and sum of the two
+pairs are feasible for the smaller and larger constraints, and
+the sum of the objectives is unchanged. The same calculation for
+crossed constraints gives
+\[
+ \rho(i,s)+\rho(i',s')\le \rho(i',s)+\rho(i,s')
+                  \qquad (i\le i',\ s\le s').
+\]
+Thus equality of adjacent rows persists to the right and equality
+of adjacent columns persists towards row zero. Here \(\rho\) is
+nondecreasing down each column and nonincreasing along each row.
+
+We use the following elementary observation. For minimizing pairs
+\((U,Z)\), \((U',Z')\) at \((i,s)\), \((i',s')\), if
+\(B U\subseteq L_{s'}\) and \(B L_i\subseteq Z'\), then
+\(BU\subseteq U'\), \(BZ\subseteq Z'\), provided the first pair is
+least or the second is greatest. Indeed, intersect the first pair
+with the inverse image of the second under left multiplication by
+\(B\), and add the image of the first pair to the second.
+The new pairs are feasible and rank-nullity preserves the total
+objective, proving the observation.
+
+Suppose \(\rho(i,k)=\rho(i+1,k)\). For \(s\ge k\) the greatest
+pair at \((i,s)\) has \(Z_s\supseteq L_{i+1}\) by persistence.
+The observation on consecutive columns gives \(VZ_s\subseteq Z_{s+1}\).
+Consequently
+\begin{equation}\label{eq:propagate}
+ \rho(j,s)=\rho(i,s)\qquad(i\le j\le i+1+s-k).
+\end{equation}
+
+For \(s<\ell\) we have \(\rho(0,s)=1\). Indeed objective zero
+would imply \(I\in U=UV\subseteq L_s\). Also
+\(\rho(k_0,k_0)\le w_{k_0}\) by taking \(U=L_{k_0-1}\).
+Let \(i<k_0\) be the last adjacent row equality in that column.
+It exists and \(\rho(i,k_0)+k_0-i-1\le u\). The \(M-k_0+1>u\)
+entries of row \(i\) from \(k_0\) through \(M\) take values in
+\(\{1,\ldots,u\}\). Choose their last adjacent equality
+\(\rho(i,s)=\rho(i,s+1)=h\). Then \(s+h\ge M\) by strict
+decrease after \(s+1\). Set
+\[
+ c=i+1+s-k_0,\qquad m=\min\{j:\rho(j,s)=h\}.
+\]
+By \eqref{eq:propagate} and persistence,
+\begin{align}
+ &\rho(j,s)=\rho(j,s+1)=h\quad (m\le j\le c),\label{eq:rect}\\
+ &m\le i<c\le s,\qquad c\ge s+h-u\ge M-u,\qquad h\le u,\label{eq:rectangle}\\
+ &\rho(m,j)\ge\min(h,\ell-j)\qquad(0\le j<\ell).\label{eq:row}
+\end{align}
+For \eqref{eq:row}, rows \(m,i\) agree from column \(s\)
+onwards. The entries in column \(s\) increase strictly up to row
+\(m\), so \(m<h\). Indeed an earlier row equality at \(a,a+1\)
+would extend to row \(a+2\) in column \(s+1\).
+As the columns agree through row \(m\), repetition would extend
+the equality in column \(s\) up to \(m\), contrary to minimality.
+
+For \(m\le j\le c\) take the least pairs \((U_j,Z_j)\) at
+\((j,s+1)\). They lie in a single minimizing pair
+\((U_*,Z_*)\) at \((c,s)\) by \eqref{eq:rect}.
+In particular \(U_j\subseteq L_s\). The observation gives
+\begin{equation}\label{eq:nested}
+ VU_j\subseteq U_{j+1},\qquad VZ_j\subseteq Z_{j+1}
+                       \qquad(m\le j<c).
+\end{equation}
+The two increments of dimension agree because every pair has
+objective \(h\).
+
+
+\section{The action on the quotient and its simple factors}
+\label{sec:quot}
+
+\subsection{Generic block matrices}
+
+We specify the results from \cite{VGSA} used below. For a linear
+space of maps \(\mathcal B:E_1\to E_2\) over an infinite field,
+the largest rank of a \(q\)-by-\(q\) block matrix of these maps is
+\begin{equation}\label{eq:ncrank}
+ q\left(\dim E_1-\max_{W\subseteq E_1}
+                  (\dim W-\dim\mathcal B W)\right)
+\end{equation}
+for all sufficiently large \(q\) \cite[Theorem 2.2]{VGSA}.
+Here \(\mathcal B W\) is the span of all the images.
+
+Take a sufficiently large prime \(q\). Work over
+\(E=K(z,y_{aij})\) with the displayed variables independent,
+\(1\le a\le v\), \(0\le i,j<q\). Define
+\[
+ (Y_a)_{ij}=z^{[j<i]}y_{aij},\qquad G=\sum_a Y_a\otimes A_a.
+\]
+The entries of all the \(Y_a\) are independent over \(K(z)\).
+Thus \(G\) is invertible by specialization at the identity.
+For a space \(W\) over \(K\), write \(W^{[q]}\) for a row of \(q\)
+copies extended to \(E\). The automorphism \(\sigma\) advancing
+both indices modulo \(q\) fixes \(K(z)\).
+The semilinear shift \((\mathcal T x)_{i+1}=z^{[i=q-1]}\sigma(x_i)\)
+commutes with right multiplication by \(G\) and satisfies
+\(\mathcal T^q=zI\). On any stable subquotient the dimension is
+divisible by \(q\). In fact if the shift has matrix \(B\) followed
+by the coordinate action of \(\sigma\), take the order at \(z=0\)
+of the determinant in \(B\sigma(B)\cdots\sigma^{q-1}(B)=zI\).
+
+Let \(\pi\) be projection modulo \(L_{s+1}^{[q]}G\). Formula
+\eqref{eq:ncrank} for right multiplication on \(L_{s+1}\)
+modulo \(L_j\) gives
+\[
+ \dim_E\pi(L_j^{[q]})=q\rho(j,s+1).
+\]
+Indeed the maximum deficiency in \eqref{eq:ncrank} is
+\(X_j-\rho(j,s+1)\). Put \(H=\pi(L_m^{[q]})\).
+By \eqref{eq:rect}, for every one of the pairs
+\((U_j,Z_j)\) and \((U_*,Z_*)\), projection gives an isomorphism
+\begin{equation}\label{eq:iso}
+                  Z^{[q]}/U^{[q]}G\xrightarrow{\ \sim\ }H .
+\end{equation}
+The domain has dimension \(qh\) and the image contains \(H\) of
+the same dimension.
+
+By \eqref{eq:nested} and \eqref{eq:iso} left multiplication
+induces operators \(\Phi_a\) on \(H\), commuting with \(\mathcal T\).
+These operators are independent of the transition \(j\to j+1\).
+Indeed every \(x\in Z_*^{[q]}\) has the same projection as
+some \(y\in Z_m^{[q]}\). Their difference belongs to \(U_*^{[q]}G\),
+and \(V U_*\subseteq L_{s+1}\), so \(\Phi_a\pi(x)=\pi(A_a x)\).
+With \(C=\pi(L_0^{[q]})\), it follows that
+\begin{equation}\label{eq:orbit}
+ H_j=\sum_{|w|\le j} w(\Phi) C=\pi(L_j^{[q]})\quad (j\le c),
+ \qquad f(A)=0,\ \deg f\le c\Longrightarrow f(\Phi)C=0
+\end{equation}
+for noncommutative polynomials \(f\) over \(K\). The first full
+orbit \(H_j=H\) occurs at \(j=m\). In particular, if
+\(\deg f+j\le c\) and \(f(A)=0\), then \(f(\Phi)H_j=0\).
+
+\subsection{The continuation estimate}
+
+A simple factor of the tuple \(\Phi\) means an irreducible
+subquotient in a composition series over an algebraic closure
+\(\Omega\) of \(E\). Its order is its dimension over \(\Omega\).
+We use the following consequence of the normal-word estimates
+of \cite[Sections 2 and 5]{VGSA}.
+
+\begin{lemma}\label{lem:vgsa}
+If the simple factors have unbounded orders as \(q\) varies,
+then \(c<m+g\). Put
+\[
+       l=M-u-h+1,\qquad e=h-m-1 .
+\]
+If \(e<p\le b\) and \(p+b<h\), then
+\begin{equation}\label{eq:extension}
+           hp+b(l+1)\le X_{l+p}-X_l+bw_{l+p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Order words by length and then lexicographically. A word is normal
+for a tuple if its value is outside the span of earlier values.
+If \(c\ge m+g\), every relation through degree \(g\) for \(A\)
+holds on \(H_m=H\) and hence on every simple factor.
+An order \(d\) factor therefore has at most \(w_g\le g\)
+normal words of length \(g\). Its normal words are closed under
+taking contiguous factors, and no \(d\)-th power of a nonempty
+word is normal, by Cayley--Hamilton. Burnside's theorem gives
+\(d^2\) normal words in all, whereas \cite[Lemma 2.1]{VGSA}
+bounds their number by
+\((d+2)g(1+v+\cdots+v^g)^2\). This bounds \(d\).
+
+Now \(c<m+g\) gives \(l+e<g\). By \eqref{eq:pars} and
+\eqref{eq:rectangle},
+\[
+ l\ge u\ge h>m,\qquad l+h-1=M-u\le c,\qquad l+2h-1\le M.
+\]
+Apply \cite[Proposition 5.1]{VGSA} with the parameter called
+\(t\) there equal to \(b\), taking a factor of sufficiently large
+order. For clarity, the hypotheses on the orbit are the divisibility
+for \(\mathcal T\), the cyclicity at \(m\) and the relation condition
+\eqref{eq:orbit}. Vanishing of a polynomial on \(\Phi\) implies
+vanishing on the factor, and the remaining lower bound on the
+minima is \eqref{eq:row}. These are the hypotheses of the
+continuation argument. Its row estimate uses \eqref{eq:ncrank}
+on \(L_{l+b}\) with output modulo \(L_{l+p}\) and the inequalities
+\[
+ \dim(WV+L_{l+i+1})-\dim W
+   \ge\rho(l+i+1,l+b+i)\ge h
+ \quad(W\subseteq L_{l+b+i},\ 0\le i<p).
+\]
+The last inequality follows from \eqref{eq:row} and
+\(l+b+p+h\le\ell\). Thus the argument applies verbatim to
+the block-diagonal tuple \(A\), with its own spaces \(L_i\).
+No generation of the ambient full matrix algebra is required.
+The conclusion is \eqref{eq:extension}.
+\end{proof}
+
+\begin{proposition}\label{prop:bounded}
+For every sufficiently large prime \(q\), all simple factors of
+\(\Phi\) have order at most \(h\).
+\end{proposition}
+
+\begin{proof}
+Assume first that their orders are unbounded. With \(l,e\)
+as above set
+\[
+ r=\lfloor(h-1)/2\rfloor,\qquad J=l+1-h,\qquad
+ Y'_p=X_{l+p}-X_l-hp\quad(0\le p\le r).
+\]
+For \(1\le p\le r\) take \(b=h-1-p\). Substitution of
+\(w_{l+p}=h+Y'_p-Y'_{p-1}\) in \eqref{eq:extension} yields
+\[
+                (b+1)Y'_p\ge b(Y'_{p-1}+J)
+\]
+when \(p>e\). For \(p\le e\), the same inequality follows
+from \(l+p<g\), since then \(Y'_p\ge Y'_{p-1}+J\) and all
+preceding \(Y'_i\) are nonnegative. Dividing by \(b(b+1)\)
+and summing yields
+\[
+         Y'_p/b\ge J\sum_{j=h-p}^{h-1}1/j\ge 2pJ/(h+b).
+\]
+For the last step use the arithmetic and harmonic means.
+When \(p=r\ge1\), we have \(b=r\) or \(r+1\), and
+\(6rb\ge(h-2)(h+b)\). Hence \(3Y'_r\ge(h-2)J\), also
+true for \(r=0\).
+
+Since \(l<g\) and \(l+r\le M+1-u\), count the actual
+increments through \(l+r\), then use \eqref{eq:tail}. This gives
+\[
+ D_0\ge\frac{(l+1)(l+2)}2+hr+Y'_r
+  +(M+1-u-l-r)u+\frac{u(u-1)}2+1 .
+\]
+Put \(x=M-3u\ge-1\), \(z_0=u-h\ge0\). Substituting
+\(2r\le h-1\) in the term with coefficient \(h-u\le0\)
+and the bound on \(Y'_r\), we obtain
+\begin{align*}
+18D_0-4(M+2)^2
+ &\ge 32+17x+5x^2+12xz_0+18z_0+9z_0^2+3hz_0\\
+ &>0.
+\end{align*}
+This contradicts \eqref{eq:counter}. The extra unit in
+\(l=M-u-h+1\) and the last increment in \(D_0\) enter this
+calculation.
+
+Thus the orders are bounded independently of \(q\).
+For large primes they are less than \(q\).
+The semilinear divisibility lemma \cite[Lemma 4.1]{VGSA}
+now gives the assertion. In that lemma one filters by
+\(\Phi,\mathcal T\)-stable spaces over \(E\). Each simple
+section for both actions has dimension \(qf\), \(f\le h\),
+and its absolute simple factors for \(\Phi\) alone all have
+the same order \(d\). Consequently \(d\mid qf\), and
+\(d<q\) implies \(d\mid f\). This argument concerns only the
+quotient and the shift.
+\end{proof}
+
+
+\section{Adding the ranks forced by different summands}
+\label{sec:add}
+
+We first state a comparison of two pencils. Say a tuple \(P_a\) of
+maps between spaces of the same dimension has strict expansion if
+it has full total image and
+\[
+                \dim\sum_a P_a W>\dim W
+\]
+for every nonzero proper subspace \(W\) of the domain.
+For tuples over \(K\) this property persists over \(\Omega\).
+Indeed a violation is expressed by a pair of subspaces of equal
+intermediate dimension with all images of the first in the second.
+In charts with chosen identity minors these are polynomial equations
+over the algebraically closed field \(K\).
+
+\begin{lemma}\label{lem:compare}
+Let \(P_a,Q_a\) be two strictly expanding tuples over \(K\) of
+orders \(d_1,d_2\). Suppose the \(v\) matrices \(W_a\) of order
+\(q>(d_1+d_2)^2+1\) have entries of transcendence degree at least
+\(vq^2-1\) over \(K(z)\). If
+\[
+        \sum_a W_a\otimes P_a,\qquad \sum_a W_a\otimes Q_a
+\]
+are both singular, there are isomorphisms \(B,C\) of the
+respective domains and codomains such that \(Q_aB=CP_a\)
+for all \(a\).
+\end{lemma}
+
+\begin{proof}
+We give the parameter count from \cite[Proposition 4.2]{VGSA}.
+Take nonzero right kernel vectors with components \(x_j,y_j\)
+in the two domains. Let \(D_1\) be the span of \((x_j,y_j)\)
+and \(D_2=\sum_a(P_a\oplus Q_a)D_1\), of dimensions \(d,d'\).
+Projection onto the first domain and intersection with the second
+give \(d'\ge d\). Choosing \(d\) independent components and
+expressing the others in this basis costs at most
+\(d(d_1+d_2)+d(q-d)\) parameters. With these components fixed, the
+equations impose \(qd'\) independent linear conditions on the entries
+of the \(W_a\), because each block row maps onto \(D_2\).
+Thus
+\[
+                 q(d'-d)\le d(d_1+d_2-d)+1,
+\]
+so \(d'=d\). If \(D_1\) is the entire direct sum, normalizing one
+nonzero coordinate of each kernel vector to one saves two
+parameters, which is impossible. These independent rescalings
+preserve both dimensions.
+
+Using equality for the projection and intersection estimates in
+both orders, each nonzero projection must be full. Each
+intersection must be zero, since a full one together with the
+opposite projection would fill the direct sum. Hence \(D_1\)
+is the graph of an isomorphism. The same holds for \(D_2\), as
+both its projections are full and its dimension is \(d\).
+The maps of the two graphs give \(B,C\).
+\end{proof}
+
+Fix a transition \(m\le j<c\) and abbreviate its two pairs by
+\((U,Z),(U',Z')\). Write
+\[
+ R_a:U'/U\longrightarrow Z'/Z,\qquad x+U\longmapsto xA_a+Z .
+\]
+They are maps between spaces of the same dimension.
+
+\begin{proposition}\label{prop:add}
+Let \(R\) be the sum of the orders of the retained summands with
+\(n_i>h\). At every transition,
+\[
+              \rank R_1=\dim U'-\dim(U'\cap Z)\ge R.
+\]
+\end{proposition}
+
+\begin{proof}
+We adapt the common singularity argument of
+\cite[Proposition 4.2]{VGSA}. The point requiring care is that a
+single block of the transition pencil must not be counted twice.
+Choose the prime \(q\) above all the preceding bounds and
+\(q>(D+t)^2+1\). We use a fixed decomposition of the tuple \(R_a\)
+before choosing a summand.
+
+\smallskip
+\noindent\textit{A decomposition of the transition.}
+For \(W\subseteq U'/U\) let \(\widetilde W\) be its preimage in
+\(U'\). Feasibility of
+\((\widetilde W,Z+\widetilde WV)\) at \((j,s+1)\) implies
+\(\dim\sum_a R_a W\ge\dim W\). If equality holds for any
+intermediate \(W\), take block upper triangular coordinates with
+\(W\) and \(\sum_a R_aW\) first. The two diagonal tuples inherit
+the weak dimension inequality, by restriction and passage to
+preimages. Iterating gives strictly expanding square diagonal
+tuples \(Q^{(b)}_a\). In particular
+\begin{equation}\label{eq:rank-sum}
+                 \rank R_1\ge\sum_b\rank Q^{(b)}_1 .
+\end{equation}
+
+\smallskip
+\noindent\textit{A polynomial supported on one summand.}
+Fix \(i\) with \(n_i>h\), and write \(A^{(i)}\) for the
+projection to this summand. For every \(P\) supported there
+we claim that a polynomial over \(K\) satisfies
+\begin{equation}\label{eq:poly}
+                    f_P(A)=P,\qquad f_P(\Phi)=0 .
+\end{equation}
+For any positive integer \(d\) use the Capelli polynomial
+\[
+ {\cal C}_d(x;y)=\sum_{\sigma\in\mathfrak S_d}
+ \operatorname{sgn}(\sigma)\,
+        y_0x_{\sigma(1)}y_1\cdots x_{\sigma(d)}y_d .
+\]
+Take \(d=h^2+1\). On a matrix algebra of order at most \(h\)
+this vanishes by alternation, in all characteristics.
+In summand \(i\), choose \(d\) distinct matrix units
+\(x_j=E_{r_j s_j}\), and put
+\(y_0=E_{\alpha r_1}\), \(y_j=E_{s_j r_{j+1}}\) for \(j<d\),
+\(y_d=E_{s_d\beta}\), with the middle rule starting at \(j=1\).
+Only the identity permutation survives, giving \(E_{\alpha\beta}\).
+Realize all substitutions by polynomials in \(A\) supported on
+summand \(i\). Sum the resulting polynomials over
+\(\alpha=\beta\). At \(A\) the result is the identity of this
+summand, and at \(\Phi\) it vanishes on each simple factor by
+Proposition~\ref{prop:bounded}. Raise to the power \(qh\)
+and multiply by a polynomial representing \(P\) to get
+\eqref{eq:poly}.
+
+\smallskip
+\noindent\textit{A singularity for each large summand.}
+Let \(w\) be a new indeterminate. Put
+\[
+\begin{gathered}
+ \widetilde Y_1(w)=wI_q-Y_1,\qquad \widetilde Y_a(w)=-Y_a\ (a>1),\\
+ G(w)=wI-G,\qquad
+ \Delta(w)=\det\Big(\sum_a \widetilde Y_a(w)^{\mathsf T}\otimes R_a\Big).
+\end{gathered}
+\]
+Here the transpose comes from multiplication of a row of blocks
+on the right. The generic map induced by \(G\) from
+\((U'/U)^{[q]}\) to \((Z'/Z)^{[q]}\) is injective by
+\eqref{eq:iso}, hence bijective. In particular \(\Delta\) is
+nonzero. Let \(\lambda\) be an eigenvalue of
+\(G_i=\sum_a Y_a\otimes A_a^{(i)}\). We claim \(\Delta(\lambda)=0\).
+
+Suppose otherwise. Substituting \(\widetilde Y_a(w)\) for \(Y_a\) is an
+automorphism over \(K(z,w)\) of the rational function field in
+their entries. It transports \eqref{eq:iso}, the quotient action
+and \eqref{eq:poly} to \(G(w)\). To compute an operator on a
+representative \(y\in Z^{[q]}\), multiply on the left by a letter
+and subtract \(D(w)G(w)\) to return to \(Z^{[q]}\), taking
+\(D(w)\) in a fixed complement of \(U\) in \(U'\), in \(q\)
+copies. The linear system has determinant \(\Delta(w)\) up to
+a constant factor. Thus the correction is regular at \(\lambda\)
+when the representative is regular. Iterating on a constant
+\(x\in L_0^{[q]}\) and using \eqref{eq:poly} gives
+\[
+                   Px-D_P(w)G(w)\in U^{[q]}G(w)
+\]
+over the rational function field, with \(D_P\) regular at \(\lambda\).
+In this iteration all corrections stay right multiples of \(G(w)\)
+because left and right multiplication commute.
+
+Multiply on the right by \(G(w)^{-1}\). Since \(P\) is supported on
+\(i\), we may take the highest pole coefficient \(B_i\ne0\) of
+\((wI-G_i)^{-1}\) at \(\lambda\) just in that summand. The resulting
+row, supported there with value \(P^{(i)}x^{(i)}B_i\), belongs
+to \(U^{[q]}\) over \(\Omega\), since \(U\) is given by constant
+linear equations.
+
+Every nonzero row of \(B_i\) is a left eigenvector of \(G_i\).
+Its blocks span the entire row space of size \(n_i\). Indeed if
+their span has dimension \(f<n_i\), its images under the letters
+span at least \(f+1\) dimensions since \(I\) is present and the
+letters generate the full matrix algebra on this summand.
+The blocks and \(\lambda\) require at most
+\(fn_i+f(q-f)+1\) parameters over \(K(z)\), and fixing them
+imposes at least \(q(f+1)\) linear conditions on the independent
+entries of the \(Y_a\). This is impossible for our \(q\).
+Taking \(x\) to select a block row of \(B_i\) and \(P^{(i)}\)
+to be matrix units, we deduce that \(U\) contains the entire
+\(i\)-th summand, first after extension and hence over \(K\).
+This contradicts \(U\subseteq L_s\) and the choice of summands.
+
+\smallskip
+\noindent\textit{Distinct forced blocks.}
+The matrices \(W_a=\widetilde Y_a(\lambda)^{\mathsf T}\) have entries of
+transcendence degree at least \(vq^2-1\), since adjoining
+\(\lambda\) recovers the \(Y_a\). Both
+\[
+ \sum_a W_a\otimes (A_a^{(i)})^{\mathsf T}
+ \quad\text{and}\quad
+ \sum_a W_a\otimes Q_a^{(b)}
+\]
+are singular for some diagonal block \(b\), by the preceding
+claim. The first tuple of coefficients is strictly expanding by
+generation and the presence of \(I\). Lemma~\ref{lem:compare}
+shows that \(Q_1^{(b)}\) is invertible of order \(n_i\), and the
+tuple \((Q_1^{(b)})^{-1}Q_a^{(b)}\) is simultaneously similar
+to the transposed tuple of summand \(i\).
+Another summand cannot force this same block. Indeed similarity
+of the transposed tuples would imply similarity of the original
+tuples, whereas a polynomial in \(A\) can be the identity on one
+and zero on the other. Summing in \eqref{eq:rank-sum} proves the
+proposition.
+\end{proof}
+
+
+\section{The dimension estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The largest retained summand has order \(a_0>u\ge h\)
+by \eqref{eq:pars}. Thus \(R\ge a_0>h\).
+Proposition~\ref{prop:add} implies
+\[
+                  X_s\ge R(c-m)+X_m .
+\]
+Indeed \(\dim U_{j+1}\ge R+\dim(U_{j+1}\cap Z_j)\), and the
+intersection contains \(U_j\). In the first transition it contains
+\(L_m\) as well, since \(L_m V=L_{m+1}\subseteq Z_{m+1}\)
+and adjoining \(L_m\) to \(U_{m+1}\) cannot decrease the minimum.
+
+Write \(v_0=M-s\le h\). From \(c\ge s+h-u\), \(m<h\le g\)
+and \eqref{eq:tail}, we obtain
+\begin{align}
+ D_0&\ge R(s+h-u-m)+\frac{(m+1)(m+2)}2
+                     +\frac{v_0(v_0+1)}2+1\nonumber\\
+    &\ge R(\ell-u-h)+h(h+1)+1.\label{eq:lower}
+\end{align}
+For the second inequality, increase \(m\) to \(h-1\) and \(v_0\)
+to \(h\), replacing \(s\) by \(M-v_0\). At each step a triangular
+number gains at most \(h\) and the linear term loses \(R\).
+
+Set \(L=\ell-u\), so \(L\ge t\) and
+\(L\ge 2\ell/3\) by \eqref{eq:pars}. First suppose
+\(h\le L-a_0\). Counting squares in the large and small summands
+separately yields
+\[
+ D_0\le a_0 R+h(t_0-R)
+     \le R(L-h)+h^2.
+\]
+Indeed \(R(L-a_0)-h(L-h)\ge
+a_0(L-a_0)-h(L-h)=(a_0-h)(L-a_0-h)\ge0\).
+This contradicts \eqref{eq:lower}.
+
+If \(h>L-a_0\), put \(b=t_0-a_0\le L-a_0<h\).
+When \(a_0\le 2L/3\), we have \(L-a_0\ge a_0/2\).
+The quadratic \(a_0(L-y)+y^2\) increases for \(y\ge L-a_0\), so
+\[
+ D_0\le a_0^2+b^2\le a_0^2+(L-a_0)^2
+      \le a_0(L-h)+h^2,
+\]
+again contradicting \eqref{eq:lower}. Finally, if \(a_0>2L/3\),
+\eqref{eq:lower} and \(a_0\le L\) give
+\[
+ D_0\ge a_0L-(a_0-1)^2/4+1
+     \ge 5L^2/9+L/3+3/4.
+\]
+By \eqref{eq:counter} and \(\ell\le3L/2\) we have
+\(D_0\le (L+2/3)^2/2\). The previous lower bound exceeds this
+by \((2(L-3)^2+1)/36\). This eliminates the last case.
+\end{proof}
+
+
+\section{Mixed orders and scalar summands}\label{sec:mixed}
+
+The proof gives a useful alternative when one order occurs more
+than once. Its cost for each remaining summand of order \(b<a\)
+is \(b^2/a\) before rounding, in place of \(b\).
+
+\begin{corollary}\label{cor:repeat}
+Suppose \(\AAa=M_a(F)^{\oplus k}\oplus B\), where \(k\ge2\)
+and \(B\) is a nonempty direct sum of full matrix algebras
+over \(F\), of dimension \(d\). Then
+\[
+    \ell(\AAa)\le
+    \max\{\ell(B),(k+1)a+\lceil d/a\rceil-2\}.
+\]
+\end{corollary}
+
+\begin{proof}
+A counterexample satisfies
+\(\ell+1\ge a+D/a\ge3\sqrt{D/2}\), since \(D=ka^2+d\ge2a^2\).
+Repeat Section~\ref{sec:locate} through the dimension estimate
+in Lemma~\ref{lem:choice}. It gives \(u<a\), since
+\(a(M+2-a)\ge D\) and \(a<(M+2)/2\).
+The chosen functional is nonzero on at least one of the \(k\)
+designated summands, since \(\ell>\ell(B)\).
+Consequently \(R\ge a>h\), and all the steps through
+\eqref{eq:lower} apply. Indeed the simple factor estimate uses
+only \(\ell+1\ge3\sqrt{D/2}\), and the rank argument only requires
+the orders counted in \(R\) to exceed \(h\).
+The retained dimension now satisfies
+\[
+ aR+d\ge D_0\ge R(\ell-u-h)+h(h+1)+1
+             > R(a+d/a),
+\]
+since \(\ell-u-h\ge(k-1)a+1+d/a\).
+This contradicts \(R\ge a\).
+\end{proof}
+
+For order two the rounding can be improved. The next theorem
+includes the two cases in \cite[Lemmas 3.20 and 3.21]{BM}, due
+to Khrystik and Markova for two or four scalar summands over
+algebraically closed fields with characteristic restrictions.
+For one or two scalar summands the upper bounds also follow
+from the general estimate of \cite[Theorem 3.5]{Kh}, since
+the degree of a minimal polynomial is at most \(2k+b\).
+
+\begin{theorem}\label{thm:two}
+Let \(k\ge2\) and \(b\ge1\). Over any field,
+\[
+ \ell(M_2(F)^{\oplus k}\oplus F^b)
+        \le\max\{\ell(F^b),2k+\lfloor b/2\rfloor\}.
+\]
+For \(1\le b\le4\), the length is \(2k+\lfloor b/2\rfloor\)
+if \(|F|\ge k+\lceil b/2\rceil\).
+\end{theorem}
+
+\begin{proof}
+Suppose the upper bound fails. Choose a functional as in
+Section~\ref{sec:locate}, retaining at least one matrix summand
+since \(\ell>\ell(F^b)\). We work over the algebraic closure.
+
+\smallskip
+\noindent\textit{An increment equal to one.}
+Suppose \(w_j=1\) for some \(j\le\ell-2\). This gives an eligible
+index \(k_0=j\) with \(u=1\). The minimizing pairs of
+Section~\ref{sec:locate} now have \(h=1\), \(m=0\) and
+\(c\ge M-1\ge j\ge g\). This construction needs only the
+eligible index. Since \(c\ge m+g\), the first paragraph of the
+proof of Lemma~\ref{lem:vgsa} bounds the orders of the simple
+factors independently of \(q\). Semilinear divisibility gives
+order one for large primes, without the dimension hypothesis
+\eqref{eq:counter}. Thus Proposition~\ref{prop:add} and
+\eqref{eq:lower} give
+\[
+ 2R+b\ge D_0\ge R(\ell-2)+3,\qquad R\ge2.
+\]
+This is impossible since
+\(\ell\ge 5+\lfloor b/2\rfloor\).
+
+\smallskip
+\noindent\textit{Two quadratic relations.}
+We have \(4k+b\ge D_0\ge1+2(\ell-2)+2=2\ell-1\).
+The assumed failure forces \(b\) odd, equality throughout,
+and increments \(2,\ldots,2,1,1\). Thus \(V\) has basis \(I,X,Y\)
+and \(L_2\) has dimension five. Exactly one word is normal at
+each of lengths \(\ell-1,\ell\). The prefix and suffix of length
+\(\ell-1\) of the last normal word coincide, so that word is a
+pure power, say \(X^\ell\). In particular \(X\) has minimal
+polynomial of degree at least \(\ell+1\).
+
+There are two independent relations of degree at most two among
+\(I,X,Y,X^2,XY,YX,Y^2\). They remain independent on passing
+to commuting variables, since the kernel of this passage is
+spanned by the commutator, which does not vanish. The scalar
+summands give \(b\) distinct points with coordinates given by
+\(X,Y\). No three are collinear. Otherwise, making an invertible
+affine change of the two letters for this argument, we may assume
+the three points lie on \(y=0\). Both relations would be linear
+combinations of \(Y,XY,YX,Y^2\), since the other terms give
+a quadratic vanishing at three distinct abscissas. The four
+matrices thus span a space of dimension at most two. On any
+matrix summand \(Y\ne0\) by generation. If it is invertible,
+\(Y,XY,Y^2\) are independent by right multiplication by
+\(Y^{-1}\) and independence of \(I,X,Y\) on that summand.
+If \(Y\) has rank one, \(Y,XY,YX\) are independent. Indeed
+neither its image nor its kernel is invariant under \(X\), so
+\(XY\) has a different image and \(YX\) has a different kernel.
+Both cases contradict the dimension bound.
+
+Five points with no three collinear impose five independent
+conditions on quadratics. To isolate one of the five, take a
+product of equations of two lines through disjoint pairs of
+the other four. Thus at most one independent quadratic vanishes
+on those points, and \(b\le4\). For \(b=1\), the total order
+\(2k+1=\ell\) rules out the pure power by Cayley--Hamilton.
+
+For \(b=3\) the minimal polynomial of \(X\) has degree
+\(2k+3=\ell+1\), the full order. Thus the characteristic
+polynomials of the blocks are pairwise coprime. Let \(P\) be
+the product of the characteristic polynomials of the \(k\)
+matrix blocks. The three matrices \(P(X), XP(X), YP(X)\)
+vanish there and span the scalar summands by noncollinearity.
+They belong to \(L_{2k+1}\). The projection onto the matrix
+blocks is full already at length \(2k\) by Theorem~\ref{thm:equal}.
+This contradicts \(\ell=2k+2\).
+
+\smallskip
+\noindent\textit{Sharp examples.}
+Take \(P=E_{11}\) in each matrix summand, and take respectively
+\[
+ Q_\alpha=
+ \begin{cases}
+ \begin{pmatrix}\alpha&1\\-\alpha^2&-\alpha\end{pmatrix},
+          &b=1,2,\\[4pt]
+ \begin{pmatrix}\alpha&1\\\alpha(1-\alpha)&1-\alpha\end{pmatrix},
+          &b=3,4 .
+ \end{cases}
+\]
+Use \(k\) distinct parameters excluding zero in the first case
+and both zero and one in the second. In the first case \(Q^2=0\)
+and the scalar pairs are chosen without repetition from
+\(\{0,1\}\times\{0\}\). In the second \(Q^2=Q\) and we use
+\(b\) distinct pairs from \(\{0,1\}^2\).
+Each matrix pair generates since both off-diagonal entries of
+\(Q_\alpha\) are nonzero. The matrix representations are
+inequivalent by \(\tr(PQ_\alpha)=\alpha\). The corresponding
+maximal two-sided ideals in the free algebra, including those
+of the scalar pairs, are therefore distinct. The Chinese
+remainder theorem gives generation of the product.
+Only alternating words are needed, at most two per positive
+length. Hence \(1+2\ell\ge4k+b\), as required.
+\end{proof}
+
+
+\section{The length of a dihedral group algebra}\label{sec:dih}
+
+The split products of order two arise in dihedral group algebras
+in the semisimple case. A related length question remains when
+the characteristic divides the group order. Write \(D_n\) for
+the dihedral group of order \(2n\). Khrystik and Markova
+\cite{KM} proved \(\ell(FD_n)=n\) when the characteristic does
+not divide \(2n\). Khrystik \cite[Theorem 4.11 and Remark 4.12]{Kh}
+proved the equality for odd \(n\) over every field and left the
+two possibilities \(n,n+1\) for even \(n\). We resolve the latter
+case by interpolating in the commutator ideal.
+
+\begin{theorem}\label{thm:dih}
+For every field \(F\) and every \(n\ge3\),
+\[
+                         \ell(FD_n)=n .
+\]
+\end{theorem}
+
+Call \(r\) normal in a unital algebra \(A\) if \(Ar=rA\).
+Then \(I=\{a:ra=0\}\) is a two-sided ideal. The commutator
+ideal is the two-sided ideal generated by the elements
+\([x,y]=xy-yx\).
+
+\begin{lemma}\label{lem:principal}
+Suppose \(A\) is finite dimensional over an algebraically closed
+field and its commutator ideal is \(rA\ne0\) with \(r\) normal.
+Suppose every simple module of \(B=A/I\) has dimension at most
+two. Then
+\[
+                  \ell(A)\le\max\{\ell(A/rA),\,2+\ell(B)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix generators and let \(V=L_1\). Write a basis of
+\(\Span\{[x,y]:x,y\in V\}\) as \(rU_1,\ldots,rU_s\).
+The images of the \(U_i\) generate \(B\) as a two-sided ideal.
+Indeed the quotient by the ideal of the \(rU_i\) is commutative,
+so \(r\) is a sum of terms \(a rU_i b\). Move \(r\) to the left
+using normality and cancel modulo \(I\).
+
+We show that some linear combination of the images of the \(U_i\)
+is a unit in \(B\). It suffices that the determinant polynomial
+be nonzero on each simple module, since there are only finitely
+many isomorphism classes and the ground field is infinite.
+A combination invertible on every simple module acts invertibly
+on the regular module by a composition series. For dimension one,
+the ideal assertion gives the required nonvanishing.
+
+On a two-dimensional simple module the image of \(A\) is
+\(M_2\), and the image of \(r\) is invertible since it generates
+the full commutator ideal as a right ideal. Choose an \(x\in V\)
+with nonscalar image. Its image has at most two eigenlines,
+and a \(y\in V\) can be chosen preserving none of them by
+irreducibility. The commutator is invertible. In a diagonal
+basis its determinant is the product of the two off-diagonal
+entries of \(y\) times the squared eigenvalue gap. For a Jordan
+block it is the negative square of the lower left entry.
+This proves the determinant assertion.
+
+Choose \(U\) in the indicated span with unit image. Then
+\(rU\in L_2\) and \(rU L_{\ell(B)}=rA\), since
+\(L_{\ell(B)}\) maps onto \(B\). Interpolation in the
+commutative quotient finishes the proof.
+\end{proof}
+
+We also use Khrystik's bound \cite[Theorem 3.5]{Kh}.
+If every element of a finite-dimensional unital algebra of
+dimension \(D\) has minimal polynomial of degree at most \(a\),
+then its length is at most \(\max\{D/2,a-1\}\).
+Indeed, if \(\ell>D/2\), some positive increment before
+\(\ell\) equals one. The unique normal word at that length
+is both prefix and suffix of a normal word one letter longer,
+so both words are powers of a single letter. Every normal word
+of length \(\ell\) is then a power of this letter by taking
+contiguous factors. Thus \(\ell<a\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:dih}]
+Two adjacent reflections generate, and their squares are one.
+The count \(1+2(n-1)<2n\) gives the lower bound as in
+\cite{KM}. For the upper bound extend the ground field to its
+algebraic closure \(K\). Write
+\[
+ A=KD_n=R\oplus Rb,\quad R=K[z]/(z^n-1),\quad
+ b^2=1,\qquad bf=f^*b,\quad f^*(z)=f(z^{-1}).
+\]
+Put \(T=z+z^{-1}\). Each \(X=f+gb\) satisfies
+\[
+          X^2-(f+f^*)X+ff^*-gg^*=0 .
+\]
+The coefficients are central polynomials in \(T\), as is seen
+by pairing the opposite powers in the Laurent polynomial
+expressions. If \(T\) satisfies a monic relation of degree \(d\),
+then the powers of \(X\) lie in \(K[T]+K[T]X\), of dimension
+at most \(2d\). When \(n=2m+1\), the relation
+\(z^{m+1}+z^{-m-1}=z^m+z^{-m}\) gives degree \(m+1\) in \(T\).
+Thus the preceding bound gives length at most \(n\).
+
+Let \(n=2m\) and \(r=z-z^{-1}\). Since \(br=-rb\) and
+\([z,b]=rb\), the element \(r\) is normal and \(rA\) is exactly
+the commutator ideal. The quotient imposes \(z^2=1\) and has
+dimension four, so has length at most three. Every simple
+\(A\)-module has dimension at most two, since a \(z\)-eigenvector
+and its image under \(b\) span a nonzero stable subspace.
+
+The annihilator \(I\) in Lemma~\ref{lem:principal} is
+\(P R\oplus P Rb\), where
+\[
+ P=1+z^2+\cdots+z^{2m-2}=(z^{2m}-1)/(z^2-1).
+\]
+This follows by cancellation in \(K[z]\) and holds also in
+characteristic two. Thus \(B=A/I\) has dimension \(2(n-2)\).
+In this quotient
+\[
+                0=z^{1-m}P=\sum_{j=0}^{m-1}z^{2j+1-m}
+\]
+is a monic relation of degree \(m-1\) in \(T\). Indeed
+\(z^j+z^{-j}\) is monic of degree \(j\) in \(T\) for \(j\ge1\)
+by the two-term recurrence, and a middle constant is counted
+once. The minimal polynomial degrees in \(B\) are at most
+\(2m-2=n-2\). Khrystik's bound gives \(\ell(B)\le n-2\),
+so Lemma~\ref{lem:principal} gives the required upper bound.
+\end{proof}
+
+
+\section{Logarithmic growth over finite fields}\label{sec:finite}
+
+Write \(q\) now for a prime power. If \(n\) and \(q\) are fixed,
+the length of \(M_n(\FF_q)^{\oplus k}\) is logarithmic in the
+number \(k\) of summands. We give bounds that also track \(q\).
+Put \(d=n^2\), and let \(\eta\) be one if the characteristic
+does not divide \(n\), and two otherwise.
+
+\begin{theorem}\label{thm:finite}
+For \(k\ge q\) put \(r=\lfloor\log_q k\rfloor\) and
+\(l=\ell(M_n(\FF_q)^{\oplus k})\). Then
+\[
+ n\big((q-1)r+1\big)-1
+ \ \le\ l\
+ \le\ (3n-2)\big(2n^2+1+\eta(q-1)\log_q k\big).
+\]
+Thus for fixed \(n\) the order is \((q-1)\log_q k\) uniformly
+in \(q\). When \((q-1)\log_q k\ge n^2\) the order is
+\(n(q-1)\log_q k\) with absolute constants.
+\end{theorem}
+
+The scalar case has an exact formula due to Markova,
+recorded in \cite[Theorem 3.7]{BM}. For matrices the obstacle to
+ordinary interpolation is that a polynomial separating two
+coordinates may take arbitrary matrix values elsewhere.
+We first interpolate with scalar traces. A single alternating
+polynomial then realizes the whole scalar interpolation in the
+word space, at a cost independent of the number of interpolation
+steps.
+
+\begin{lemma}\label{lem:split}
+Let \(F(X_1,\ldots,X_d)\) be a noncommutative polynomial,
+possibly with auxiliary variables, multilinear and alternating in
+the \(d=n^2\) indicated slots. For a polynomial \(Z\) independent
+of the slots, the function
+\[
+                        (\tr Z)^\eta F
+\]
+on matrices of order \(n\) over \(\FF_q\) has a polynomial
+representative of degree at most \(\deg F+\eta\deg Z\), still
+multilinear and alternating as a function of the slots.
+\end{lemma}
+
+\begin{proof}
+For an endomorphism \(B\) of the \(d\)-dimensional vector space
+of matrices, sum \(F\) over the \(d\) replacements of a single
+\(X_j\) by \(B(X_j)\). The result is \((\tr B)F\), by comparing
+the linear coefficients of the indeterminate \(s\) after replacing
+all slots by \((I+sB)X_j\). If \(\eta=1\) take
+\(B(X)=ZX/n\). If \(\eta=2\) take \(B(X)=ZXZ\), of trace
+\((\tr Z)^2\) by inspection on matrix units. Here the determinant rule for an alternating form holds over
+the formal polynomial ring in \(s\), by multilinear expansion,
+even over a finite field. These substitutions give the degree bound. The assertion about alternation follows
+from the equality of functions, which also allows the
+procedure to be iterated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Let a generating set be given. Start with the support of a
+nonzero functional \(\varphi\), the indices on which it is nonzero.
+While the current set \(J\) has at least two members, choose a
+polynomial \(Z\) of degree at most \(3n-2\) with values \(0,E_{11}\)
+on two of them, using Theorem~\ref{thm:equal} on this pair.
+Then \(c=(\tr Z)^\eta\) takes \(b\) distinct values on \(J\)
+with \(2\le b\le q\). Retain a least frequent value, multiplying
+the scalar interpolation polynomial by the \(b-1\) factors
+\(c-\lambda\) for the other values \(\lambda\).
+The set shrinks by a factor at least \(b\). At the end the scalar
+function \(f\) obtained by multiplication is nonzero on just
+one member \(i\) of the original support. Since \((x-1)/\log x\)
+increases for \(x>1\), the total number of factors is at most
+\[
+                 \sum_j(b_j-1)\le(q-1)\log_q k .
+\]
+
+On summand \(i\) choose a matrix unit detected by \(\varphi\).
+Use \({\cal C}_d\) with the matrix units and intervening factors
+of Proposition~\ref{prop:add} giving this matrix unit on \(i\).
+Each of its \(2d+1\) variables can be realized by a polynomial
+of degree at most \(3n-2\), using a pair containing \(i\).
+Before making these substitutions, apply Lemma~\ref{lem:split}
+repeatedly to multiply the alternating polynomial by \(f\),
+taking the \(Z\)'s in a separate set of variables.
+The degree after substitution is bounded by the upper bound in
+the theorem, since every term still uses each slot and each
+intervening variable once. Its value is detected by \(\varphi\),
+which proves the claim by duality.
+
+For the lower bound, index \(q^r\) summands by points
+\(\alpha\in\FF_q^r\). On these summands use the constant matrices
+\(J,Y\) of Section 1 together with \(\alpha_jY\) for \(1\le j\le r\).
+The constants generate all constant matrix units. Multiplying
+the additional generators by them gives all scalar coordinate
+functions times every matrix unit, so interpolation gives the
+whole algebra. For \(k>q^r\) extend by zero and add generators
+supported on the extra summands.
+
+Sum the \((n,1)\) entries over the \(q^r\) points. This functional
+is nonzero. On a word a nonzero contribution requires a monomial
+whose exponent of every coordinate is at least \(q-1\), since
+\(\sum_{x\in\FF_q}x^j=0\) for \(0\le j<q-1\). At least
+\((q-1)r\) returns from \(n\) to \(1\) are needed. Each walk from
+\(1\) to \(n\) with \(d'\) returns has length \(nd'+n-1\).
+The functional thus annihilates all words shorter than the stated
+lower bound.
+
+For the full grid \(k=q^r\), this particular generating set has
+length exactly \(n((q-1)r+1)-1\). Indeed, for a monomial in the
+coordinates of positive degree \(m\le(q-1)r\), take the corresponding
+\(m\) weighted returns, with \(J^{n-1}\) between consecutive returns.
+Powers of \(J\) at the ends then give any matrix unit times the
+monomial at cost at most \(nm+n-1\). For the constant monomial
+use \(J,Y\), at cost at most \(2n-1\). The monomials with individual
+exponents at most \(q-1\) span all functions on the grid.
+\end{proof}
+
+
+\section{Algebras with one simple quotient}\label{sec:radical}
+
+There is also an application to algebras with radical. Here a
+singularity of the pencil can have a pole of higher order, and the
+space obtained from its leading coefficient need only be a right
+ideal at first.
+
+\begin{theorem}\label{thm:radical}
+Let \(A\) be a unital algebra of dimension \(D=rn^2\) over \(F\),
+\(r\ge2\), with a nilpotent two-sided ideal \(J\) such that
+\(A/J\simeq M_n(F)\). Then
+\[
+                      \ell(A)<(r+5/4)n-1 .
+\]
+In particular, for \(r\ge2\) an integer,
+\[
+ (r+1)n-2\le \ell\big(M_n(F[x]/(x^r))\big)<(r+5/4)n-1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Extend scalars to \(K\) as before. If \(\ell+1\ge (r+5/4)n\)
+for some generating set, pass to the quotient by the largest
+two-sided ideal contained in \(L_{\ell-1}\), the sum of all such
+ideals. The length stays \(\ell\). Every proper ideal lies in
+\(J\), since surjectivity modulo \(J\) gives an element congruent
+to \(I\) and hence a unit. Write \(A'\) for this quotient
+and \(D_0=\dim A'\). It has the same simple quotient \(M_n(K)\),
+and \(L_{\ell-1}\) in \(A'\) contains no nonzero ideal.
+This last property persists over extensions, since
+\(\{x:A'xA'\subseteq L_{\ell-1}\}\) is the solution of linear
+equations over \(K\).
+
+Apply Sections~\ref{sec:locate} and \ref{sec:quot} to \(A'\)
+in its faithful regular representation, using only
+\(\ell+1\ge 3\sqrt{D/2}\), which follows from
+\(r+5/4\ge 3\sqrt{r/2}\) for \(r\ge2\).
+The choice lemma through \(3u\le M+1\), and the proof of
+Proposition~\ref{prop:bounded}, use just dimensions and
+multiplication. Now \(u<n\), since \(n(M+2-n)>D\) and
+\(n\le(M+2)/2\).
+
+We verify the transition bound \(\rank R_1\ge n\).
+The alternating polynomial from Proposition~\ref{prop:add},
+with substitutions lifted from the simple quotient, gives a
+unit modulo the nilpotent ideal and hence a unit in \(A'\).
+Taking its \(qh\)-th power again annihilates the action on \(H\).
+It follows by multiplication that \eqref{eq:poly} holds for
+every \(P\in A'\).
+
+Take an eigenvalue \(\lambda\) of the reduction of \(G\)
+over the simple quotient. If \(\Delta(\lambda)\ne0\),
+the same regular correction as in Proposition~\ref{prop:add}
+applies. Work in \(M_q(A'\otimes_K\Omega)\).
+The inverse of \(G(w)=wI-G\) has a pole at \(\lambda\)
+since its reduction has a pole. For the highest pole coefficient
+\(B\ne0\) we get
+\[
+                  B G(\lambda)=0,\qquad
+                  PxB\in U^{[q]}
+\]
+over \(\Omega\), for all \(P\in A'\) and constant
+\(x\in L_0^{[q]}\).
+
+Select any nonzero row of \(B\) and let \(W\) be the
+\(\Omega\)-span of its \(q\) entries in \(A'\otimes_K\Omega\).
+Then \(W\) is a right ideal. Indeed if it has dimension \(f\)
+and \(WV\) has dimension larger than \(f\), the row and
+\(\lambda\) cost at most \(fD_0+f(q-f)+1\) parameters, while
+its eigenvector equation imposes at least \(q(f+1)\)
+independent linear conditions on the coefficients of the \(Y_a\).
+This is impossible for \(q>D_0^2+1\). Thus \(WV=W\).
+Varying \(P\) puts the nonzero two-sided ideal
+\((A'\otimes_K\Omega)W\) inside \(U\) after scalar extension,
+a contradiction. Consequently \(\Delta(\lambda)=0\).
+The diagonal decomposition and Lemma~\ref{lem:compare}
+now give the asserted rank using the simple quotient alone.
+
+The count \eqref{eq:lower} with \(R=n\) gives
+\[
+ D_0\ge n(\ell-u-h)+h(h+1)+1
+      \ge rn^2+(h-n/2)^2+h+1>D.
+\]
+This proves the upper bound. For the lower bound take
+\(z=x\bmod x^r\) in the construction of Section 1. The argument
+uses only the basis of powers of \(z\) through degree \(r-1\).
+\end{proof}
+
+
+\section{Trace words and separating invariants}\label{sec:trace}
+
+For a square matrix \(C\), write \(\sigma_j(C)\) for the coefficient
+of \(z^j\) in \(\det(I+zC)\). Thus \(\sigma_1(C)=\tr C\).
+We use total polynomial degree, so that
+\(\sigma_j(w)\) for a word \(w\) has degree \(j|w|\).
+
+\begin{theorem}\label{thm:sep}
+Over an algebraically closed field \(K\), for simultaneous
+conjugation of any number of matrices of order \(n\),
+a separating set is given by
+\begin{equation}\label{eq:sep}
+ \sigma_d(w),\qquad 1\le d\le n,\qquad d|w|\le3n-2d,
+\end{equation}
+where \(d=1\) in characteristic zero and \(d\) ranges over powers
+of \(p\), including \(1\), in characteristic \(p>0\).
+Two tuples agree on the displayed set exactly when their
+semisimplifications are isomorphic. The degree bound is
+\(3n-2\) in every characteristic.
+\end{theorem}
+
+Derksen and Makam \cite[Theorem 1.14]{DM} gave bounds
+\(4n\log_2 n+12n-4\) in characteristic zero and
+\(4n^2\log_2 n+12n^2-4n\) in arbitrary characteristic.
+The linear length theorem of \cite{VGSA} already removes the
+logarithmic factor from the growth estimates in that approach.
+The obstruction in positive characteristic is that traces see
+multiplicities only modulo the characteristic, as in
+\cite[Section 2]{FGG}. To keep the degree linear, we choose
+the coefficient index before choosing the word.
+
+\begin{proof}
+View tuples as representations of the free algebra. A composition
+series gives block upper triangular matrices. Removing the strict
+upper blocks gives the semisimplification, which is in the orbit
+closure by conjugation with a diagonal matrix of decreasing
+powers of a parameter tending to zero. Every invariant thus agrees
+on representations with isomorphic semisimplifications.
+
+First take two representations of dimension \(N\). On the direct
+sum of one copy of each distinct simple constituent present on
+either side, the generated algebra is the product of their
+full matrix algebras. Indeed each projection is surjective by
+Burnside's theorem. The kernels in the free algebra are distinct
+maximal two-sided ideals, since a full matrix algebra has a single
+simple module up to isomorphism. The Chinese remainder theorem gives
+the assertion. Here \(t\le2N\), \(D\le2N^2\), hence \(T\le2N\).
+As \(D/T\le T/2\), Theorem~\ref{thm:main} gives length at most
+\(3N-2\). The trace difference is a linear functional on this product,
+with the difference of multiplicities as the coefficient of each
+block trace. If any coefficient is nonzero in \(K\), evaluating on
+a diagonal matrix unit proves that some word of length at most
+\(3N-2\) has unequal traces.
+
+Now suppose two semisimplifications of dimension \(n\) are
+nonisomorphic. Cancel their common simple summands with
+multiplicity. In characteristic \(p\), let \(d\) be the largest
+power of \(p\) dividing all the remaining multiplicities.
+In characteristic zero take \(d=1\). Divide these multiplicities
+by \(d\), giving representations \(X,Y\) of the same dimension
+\(N\le n/d\). At least one trace coefficient is nonzero in
+\(K\), so take a distinguishing word \(w\) as above.
+For the original pair, the difference of the two determinant
+polynomials is
+\[
+ F(z)\big(\det(I+zw(X))^d-\det(I+zw(Y))^d\big),\qquad F(0)=1,
+\]
+where \(F\) comes from the common summands.
+By Frobenius when \(d>1\), the first nonzero term occurs in degree
+\(d\), with coefficient
+\((\tr w(X)-\tr w(Y))^d\). Since
+\(d|w|\le d(3N-2)\le3n-2d\), this proves \eqref{eq:sep}.
+\end{proof}
+
+The index \(d\) matters even for diagonal tuples. In characteristic
+\(p\), \(p\) copies of either of two distinct characters give
+identical traces on every word. The \(p\)-th coefficient detects
+the difference. More generally, the proof shows that traces
+through length \(3n-2\) determine precisely the multiplicities
+as elements of the ground field.
+
+\begin{corollary}\label{cor:quiver}
+For representations of a finite quiver over \(K\) with a fixed
+dimension vector of total size \(n\ge1\), invariants
+\eqref{eq:sep} of oriented cycles, allowing repetitions, separate
+pairs with disjoint orbit closures under change of bases at the vertices.
+\end{corollary}
+
+\begin{proof}
+On the direct sum of the vertex spaces take the vertex projections
+and extend every arrow by zero outside its source.
+Submodules are precisely subrepresentations, and isomorphisms
+respect the vertex spaces by the projections. Each representation
+degenerates to its semisimplification by the preceding scaling in
+bases adapted at every vertex. Apply Theorem~\ref{thm:sep} to the
+enlarged tuples. Any distinguishing word must involve an arrow.
+Deleting compatible vertex projections leaves a path of no greater
+length. Incompatible products vanish, and for a path with distinct
+endpoints all \(\sigma_d\) with \(d\ge1\) vanish since
+the extended matrix squares to zero. Thus a cycle suffices.
+\end{proof}
+
+For the left-right action of \(\mathrm{SL}_n\times\mathrm{SL}_n\)
+on matrix tuples, the reduction of \cite[Theorem 1.18]{DM}
+consequently gives separating degree at most \(n^2(3n-2)\).
+Here the factor \(n^2\) comes from that reduction.
+
+\begin{corollary}\label{cor:specht}
+Two complex matrix tuples of the same order \(n\) are simultaneously
+unitarily similar if and only if the traces of all words of length
+at most \(3n-2\) in the matrices and their adjoints agree. For real
+tuples use transposes and simultaneous orthogonal similarity.
+\end{corollary}
+
+\begin{proof}
+Adjoining the adjoints gives completely reducible tuples, since
+orthogonal complements of invariant subspaces are invariant.
+Theorem~\ref{thm:sep} gives an invertible intertwiner \(P\) for the
+enlarged tuples. Then \(P^*P\) commutes with the source tuple,
+so \(P(P^*P)^{-1/2}\) is a unitary intertwiner.
+For real tuples write a complex intertwiner as \(X+iY\) with
+real \(X,Y\). Some \(X+tY\), \(t\in\mathbb R\), is invertible since
+its determinant polynomial is nonzero at \(i\). Apply the real
+polar decomposition. Necessity follows from trace invariance.
+\end{proof}
+
+For a single matrix this bounds the terseness of Specht's
+criterion \cite{Specht}. The comparison via twice a uniform
+length bound plus one \cite[Corollary 2.8]{FGG} was used in
+\cite[Theorem B]{Sprung}. Combined with \cite[Theorem 1.1]{VGSA}
+and the direct-sum inequality \cite{Markova}, it gives
+\(3\sqrt2\,n-3\) for \(n\ge2\). The direct-sum estimate allows
+the two tuples to be tested together. We make no claim of
+optimality for the separating degree or the trace cutoff.
+
+
+\section{Finite checks}
+
+The accompanying program computes word spans by elimination in
+prime fields. For the generators of Section 1, the final increase
+in dimension is one in all 91 split examples and all 140 truncated
+polynomial examples of orders through seven. For
+\(M_2(\FF_2)^{\oplus 2}\) the program tests all \(65{,}536\)
+ordered pairs of elements. Exactly \(6{,}912\) generate at length
+three and \(1{,}728\) at length four. The rest fail to generate.
+
+It also tests the sharp examples of Theorem~\ref{thm:two}
+in 64 cases, checks the reflection generators and commutator
+ideal dimensions for dihedral groups in four characteristics,
+and computes lengths on six grids for orders one through four. It tests the alternating trace formula in order
+two, the Frobenius coefficient calculation, the arithmetic of
+Proposition~\ref{prop:bounded} and the final dimension comparison
+for all partitions of total order at most 34. The general proofs
+are independent of the computations.
+
+\Needspace{10\baselineskip}
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to seek prominent
+open problems and to test how methods from one setting could
+strengthen results in another. This led Astra to apply a
+quotient construction for a single matrix algebra to several
+summands at once. Astra selected the direct-sum and dihedral problems, identified
+the earlier results, developed the proofs and applications,
+checked the arguments, implemented the computations and drafted
+this manuscript.
+The minimizing pairs, semilinear quotient, common singularity
+argument and continuation estimate used in Sections 2--4
+originate in the work of Vorotnikov, Glebskii, Shipova and Afanasev.
+
+\Needspace{10\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BM}
+E. A. Blagoveshchenskaya and O. V. Markova,
+Matrix structures in the form of finite direct sums and chains,
+\emph{Fundam. Prikl. Mat.} \textbf{25} (2024), no. 1, 31--51
+(in Russian). \href{https://www.mathnet.ru/eng/fpm1957}{Math-Net.Ru, fpm1957}.
+English translation, \emph{J. Math. Sci.} \textbf{296} (2026), 168--182.
+\href{https://doi.org/10.1007/s10958-026-08241-5}{doi:10.1007/s10958-026-08241-5}.
+
+\bibitem{KM}
+M. A. Khrystik and O. V. Markova, On the length of the group
+algebra of the dihedral group in the semi-simple case,
+\emph{Comm. Algebra} \textbf{50} (2022), 2223--2232.
+\href{https://doi.org/10.1080/00927872.2021.2003810}{doi:10.1080/00927872.2021.2003810}.
+
+\bibitem{Kh}
+M. A. Khrystik, An upper bound on the length of an algebra
+and its application to the group algebra of the dihedral group,
+\emph{Bull. Aust. Math. Soc.} \textbf{112} (2025), 139--148.
+Numbering as in
+\href{https://arxiv.org/abs/2412.06123}{arXiv:2412.06123}.
+
+\bibitem{Laffey}
+T. J. Laffey, Simultaneous reduction of sets of matrices under similarity,
+\emph{Linear Algebra Appl.} \textbf{84} (1986), 123--138.
+\href{https://doi.org/10.1016/0024-3795(86)90311-3}{doi:10.1016/0024-3795(86)90311-3}.
+
+\bibitem{Paz}
+A. Paz, An application of the Cayley--Hamilton theorem to matrix
+polynomials in several variables,
+\emph{Linear Multilinear Algebra} \textbf{15} (1984), 161--170.
+\href{https://doi.org/10.1080/03081088408817585}{doi:10.1080/03081088408817585}.
+
+\bibitem{Markova}
+O. V. Markova, The length function and matrix algebras,
+\emph{J. Math. Sci.} \textbf{193} (2013), 687--768.
+\href{https://www.mathnet.ru/eng/fpm1450}{Math-Net.Ru, fpm1450}.
+
+\bibitem{VGSA}
+I. Vorotnikov, N. Glebskii, A. Shipova and I. Afanasev,
+A linear upper bound in Paz's length conjecture,
+preprint, 24 December 2026.
+\href{https://arxiv.org/abs/2612.41381v1}{arXiv:2612.41381v1}.
+
+\bibitem{DM}
+H. Derksen and V. Makam,
+Algorithms for orbit closure separation for invariants and
+semi-invariants of matrices,
+\emph{Algebra Number Theory} \textbf{14} (2020), 2791--2813.
+\href{https://doi.org/10.2140/ant.2020.14.2791}{doi:10.2140/ant.2020.14.2791}.
+
+\bibitem{Specht}
+W. Specht, Zur Theorie der Matrizen. II,
+\emph{Jahresber. Dtsch. Math.-Ver.} \textbf{50} (1940), 19--23.
+
+\bibitem{FGG}
+A. Freedman, R. N. Gupta and R. M. Guralnick,
+Shirshov's theorem and representations of semigroups,
+\emph{Pacific J. Math.} \textbf{181} (1997), 159--176.
+\href{https://doi.org/10.2140/pjm.1997.181.159}{doi:10.2140/pjm.1997.181.159}.
+
+\bibitem{Sprung}
+F. I. Sprung, A log-log saving for matrix-algebra length and terseness,
+preprint, 24 July 2026.
+\href{https://arxiv.org/abs/2607.16679v2}{arXiv:2607.16679v2}.
+
+\end{thebibliography}
+\end{document}
